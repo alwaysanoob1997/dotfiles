@@ -5,8 +5,8 @@ function o() {
 		return 1
 	fi
 
-	local f mime opener=gio
-	(( $+commands[gio] )) || opener=open
+	local f mime opener=open
+	[[ $OSTYPE == linux* ]] && opener=gio
 
 	for f in "$@"; do
 		if [[ ! -e $f ]]; then
