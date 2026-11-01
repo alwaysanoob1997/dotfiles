@@ -5,8 +5,9 @@ function o() {
 		return 1
 	fi
 
-	local f mime opener=open
-	[[ $OSTYPE == linux* ]] && opener=gio
+	local f mime
+	local -a opener=(open)
+	[[ $OSTYPE == linux* ]] && opener=(gio open --)
 
 	for f in "$@"; do
 		if [[ ! -e $f ]]; then
@@ -20,7 +21,7 @@ function o() {
 				${=EDITOR} -- "$f"
 				;;
 			*)
-				$opener open -- "$f"
+				$opener "$f"
 				;;
 		esac
 	done
