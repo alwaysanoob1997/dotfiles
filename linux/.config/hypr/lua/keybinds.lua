@@ -33,6 +33,7 @@ hl.bind(altMod .. " + j", hl.dsp.window.move({ direction = "down" }))
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + period", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + i", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(launcher))
 hl.bind(altMod .. " + SPACE", hl.dsp.exec_cmd(runner))
