@@ -1,3 +1,31 @@
+# Open a file: text in $EDITOR, everything else through the desktop opener.
+function o() {
+	if (( $# == 0 )); then
+		print -u2 "usage: o FILE..."
+		return 1
+	fi
+
+	local f mime opener=gio
+	(( $+commands[gio] )) || opener=open
+
+	for f in "$@"; do
+		if [[ ! -e $f ]]; then
+			print -u2 "o: no such file: $f"
+			continue
+		fi
+
+		mime=$(file -b --mime-type -- "$f")
+		case $mime in
+			text/*|application/json|application/xml|application/javascript|application/toml|application/x-yaml|application/x-shellscript|inode/x-empty)
+				${=EDITOR} -- "$f"
+				;;
+			*)
+				$opener open -- "$f"
+				;;
+		esac
+	done
+}
+
 # For Yazi - change directory based on movement in yazi.
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
