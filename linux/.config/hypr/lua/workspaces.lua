@@ -48,31 +48,17 @@ hl.window_rule({
 	float = true,
 })
 
+-- All non-Steam (umu/Proton) games: workspace 6, fullscreen, no idle while fullscreen
 hl.window_rule({
-	workspace = "6",
+	name = "steam-games",
 	match = { class = "^(steam_app_default)$" },
-})
-
--- Supposed to avoid idling of full screen games
-hl.window_rule({
-	match = {
-		class = "^(steam_app_default)$",
-		fullscreen = true,
-	},
+	workspace = "6",
+	fullscreen = true,
 	idle_inhibit = "fullscreen",
 })
 
 local acer = "desc:Acer Technologies XV272U V3"
 local virtual = "VIRTUAL-1"
 
-hl.workspace_rule({ workspace = "1", monitor = acer, default = true })
-hl.workspace_rule({ workspace = "2", monitor = acer })
-hl.workspace_rule({ workspace = "3", monitor = acer })
-hl.workspace_rule({ workspace = "4", monitor = acer })
-hl.workspace_rule({ workspace = "5", monitor = acer })
-
-hl.workspace_rule({ workspace = "6", monitor = virtual, default = true })
-hl.workspace_rule({ workspace = "7", monitor = virtual })
-hl.workspace_rule({ workspace = "8", monitor = virtual })
-hl.workspace_rule({ workspace = "9", monitor = virtual })
-hl.workspace_rule({ workspace = "10", monitor = virtual })
+for i = 1, 5 do hl.workspace_rule({ workspace = tostring(i), monitor = acer, default = (i == 1) }) end
+for i = 6, 10 do hl.workspace_rule({ workspace = tostring(i), monitor = virtual, default = (i == 6) }) end
