@@ -126,6 +126,18 @@ hl.config({
 	},
 })
 
+------------------
+----  RENDER  ----
+------------------
+
+hl.config({
+	render = {
+		-- 0.57 auto-switches the output to HDR for fullscreen video, and the
+		-- panel blanks ~1s on each infoframe change. Off until we want HDR.
+		cm_auto_hdr = 0,
+	},
+})
+
 ----------------
 ----  MISC  ----
 ----------------
