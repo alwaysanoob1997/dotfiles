@@ -1,15 +1,15 @@
-@define-color background #18130b;
-@define-color background-alt #241f17;
+@define-color background #111318;
+@define-color background-alt #1e2025;
 
-@define-color foreground #ece1d4;
-@define-color foreground-alt #d2c4b4;
+@define-color foreground #e2e2e9;
+@define-color foreground-alt #c4c6d0;
 
-@define-color primary #f1be6d;
-@define-color on-primary #432c00;
-@define-color secondary #dcc3a1;
-@define-color on-secondary #3d2e16;
-@define-color tertiary #dcc3a1;
-@define-color on-tertiary #3d2e16;
+@define-color primary #abc7ff;
+@define-color on-primary #0c305f;
+@define-color secondary #bec6dc;
+@define-color on-secondary #283041;
+@define-color tertiary #bec6dc;
+@define-color on-tertiary #283041;
 
 @define-color error #ffb4ab;
 @define-color on-error #690005;

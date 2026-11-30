@@ -48,10 +48,11 @@ hl.window_rule({
 	float = true,
 })
 
--- All non-Steam (umu/Proton) games: workspace 6, fullscreen, no idle while fullscreen
+-- All games: workspace 6, fullscreen, no idle while fullscreen.
+-- Steam/umu report class `steam_app_default`; Lutris/Wine report the exe name as class.
 hl.window_rule({
 	name = "steam-games",
-	match = { class = "^(steam_app_default)$" },
+	match = { class = "^(steam_app_default|.*\\.[eE][xX][eE])$" },
 	workspace = "6",
 	fullscreen = true,
 	idle_inhibit = "fullscreen",

@@ -6,7 +6,8 @@ alias tree='eza -a --color=always --long --no-permissions --no-filesize --no-use
 
 alias cd="z"
 alias cdi="zi"
-
+alias unlock='mkdir -p ~/Downloads/vault/; gocryptfs ~/Downloads/vault.crypt/ ~/Downloads/vault/'
+alias lock='fusermount3 -u ~/Downloads/vault/'
 
 if [[ "$OSTYPE" == linux* ]]; then
     alias start_sun="systemctl --user start sunshine.service"

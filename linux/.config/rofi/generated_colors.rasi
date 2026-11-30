@@ -1,13 +1,13 @@
 * {
-    background:          #18130b99;
-    background-alt:      #18130b;
-    foreground:          #ece1d4;
+    background:          #11131899;
+    background-alt:      #111318;
+    foreground:          #e2e2e9;
 
-    selected:            #f1be6d;
-    selected-foreground: #432c00;
+    selected:            #abc7ff;
+    selected-foreground: #0c305f;
 
-    active:              #dcc3a1;
-    active-foreground:   #3d2e16;
+    active:              #bec6dc;
+    active-foreground:   #283041;
 
     urgent:              #ffb4ab;
     urgent-foreground:   #690005;
