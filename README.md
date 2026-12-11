@@ -27,4 +27,6 @@
 7.  [Optional] rbw
 
 ## Mac:
-None as of now.
+1.  gnupg (with `pinentry-tty` from Homebrew)
+
+Stow `common` + `mac` on macOS, `common` + `linux` on Linux.
