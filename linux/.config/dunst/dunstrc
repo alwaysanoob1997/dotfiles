@@ -37,25 +37,25 @@
     idle_threshold = 120
     transparency = 5
 
-    background = "#11131888"
-    foreground = "#e2e2e9"
-    frame_color = "#44474e"
+    background = "#0f141688"
+    foreground = "#dee3e6"
+    frame_color = "#40484b"
 
 
 [urgency_low]
     timeout = 4
 
-    background = "#1e202588"
-    foreground = "#c4c6d0"
-    frame_color = "#44474e"
+    background = "#1b202288"
+    foreground = "#bfc8cc"
+    frame_color = "#40484b"
 
 
 [urgency_normal]
     timeout = 6
 
-    background = "#11131888"
-    foreground = "#e2e2e9"
-    frame_color = "#44474e"
+    background = "#0f141688"
+    foreground = "#dee3e6"
+    frame_color = "#40484b"
 
 
 [urgency_critical]

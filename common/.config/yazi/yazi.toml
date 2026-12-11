@@ -2,20 +2,17 @@
 show_hidden = true
 
 [opener]
-vscode = [{ run = 'code "$1"', orphan = true, desc = "VS Code" }]
+# Reuse the zsh `o` function: text -> $EDITOR, everything else -> desktop opener.
+# Source the function directly instead of `zsh -i`; fall back to nvim if EDITOR is unset.
+o = [{ run = "zsh -c 'source ~/.config/zsh/functions.zsh; EDITOR=${EDITOR:-nvim}; o \"$@\"' zsh %s", block = true, desc = "Open" }]
 
-vim = [{ run = 'vim "$1"', orphan = true, desc = "Vim" }]
-
-preview = [{ run = 'open -a Preview "$1"', orphan = true, desc = "Preview" }]
+vscode = [{ run = 'code %s', orphan = true, desc = "VS Code" }]
 
 [open]
+# Everything: `o` by default, VS Code via Shift+O.
 prepend_rules = [
-  { url = "*/", use = [
+  { mime = "*", use = [
+    "o",
     "vscode",
-    "cursor",
-  ] },
-  { url = "*.pdf", use = [
-    "preview",
   ] },
 ]
-append_rules = [{ url = "*", use = "vim" }]

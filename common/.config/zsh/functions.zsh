@@ -21,7 +21,9 @@ function o() {
 				${=EDITOR} -- "$f"
 				;;
 			*)
-				$opener "$f"
+				# Detach the GUI launcher from this terminal so its stderr can't scribble over a TUI.
+				# shortcut: launch errors are hidden, run the opener manually if nothing opens
+				$opener "$f" </dev/null >/dev/null 2>&1
 				;;
 		esac
 	done

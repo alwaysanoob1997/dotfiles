@@ -7,6 +7,19 @@ c.editor.command = [
     "-c",
     "normal {line}G{column0}l",
 ]
+
+c.url.searchengines = {
+    "DEFAULT": "https://www.google.com/search?q={}",
+    "ddg": "https://duckduckgo.com/?q={}",
+    "am": "https://www.amazon.in/s?k={}",
+    "aw": "https://wiki.archlinux.org/?search={}",
+    "re": "https://www.reddit.com/search/?q={}",
+    "yt": "https://www.youtube.com/results?search_query={}",
+    "gm": "https://www.google.com/maps/place/{}",
+    "steam": "http://store.steampowered.com/search/?term={}",
+    "lutris": "https://lutris.net/games/?q={}",
+}
+
 config.bind("pr", "open -p")
 config.bind("cs", "config-source")
 config.bind(",b", "spawn --userscript qute-bitwarden-search-rbw -n")
